@@ -293,7 +293,7 @@ database moves until the user acts on the card directly. This avoids destroying
 the historical scheduled_date and avoids collision with a recurring series' own
 next natural occurrence.
 
-**Recurrence regeneration rule.** `generateInstances(template, windowDays=90)`
+**Recurrence regeneration rule.** `generateInstances(template, windowDays=HORIZON_DAYS)`
 in `lib/recurrence.js` never touches any `task_instances` row where
 `is_override = true` OR `status != 'todo'`. Everything else is disposable and
 safely recreated from the template's RRULE on any edit.
@@ -380,12 +380,18 @@ sidebar/rail) is currently open, not just on the card that started it.
   replace. Reason: the original copied-once-at-generation-time behavior for
   tag/checklist was silently non-retroactive — setting a recurring task's
   tag or checklist never appeared on any already-materialized occurrence,
-  which for a ~90-day generation window is effectively everything visible.
+  which for a ~90-day generation window (now a year) is effectively everything visible.
   That read as a bug from the outside, twice, independently. Removed the
   old template-level pickers that only wrote the forward-only version of
   this (`TemplateDefaultTagSection`, `ChecklistTemplateSection`) —
   tag/checklist for a whole series are now only ever set by editing one
   real occurrence and choosing "All occurrences."
+- (2026-12) Recurring series are kept a rolling year (`HORIZON_DAYS`) ahead:
+  `extendRecurringHorizon` runs on app load/foreground, insert-only past each
+  template's `generated_through` mark. Reason: occurrences were previously
+  generated only on create/edit, so every series silently ran out. Queries
+  over a whole series must page (`fetchAllRows`) and batch `.in()` writes
+  (`inChunks`).
 - Timer is single global state with auto-stop-on-new-start. Reason: a timer is
   a property of the user's current focus, not a per-task independent clock.
 - (2026-08, V5) Time-blocked/hour-grid daily schedule view — rejected in V3,

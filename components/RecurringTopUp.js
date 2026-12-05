@@ -1,5 +1,5 @@
 // RecurringTopUp — renders nothing. On load, and whenever the app comes back
-// to the foreground, extends recurring series to 90 days ahead and refreshes
+// to the foreground, extends recurring series to a year ahead and refreshes
 // the views if anything was added. Must sit inside RefreshProvider.
 import { useEffect, useRef } from 'react';
 import { extendRecurringHorizon } from '@/lib/recurrence';
