@@ -13,6 +13,7 @@ import CalendarView from '@/components/CalendarView';
 import TagManagerModal from '@/components/TagManagerModal';
 import TimerBar from '@/components/TimerBar';
 import { RefreshProvider } from '@/components/RefreshContext';
+import RecurringTopUp from '@/components/RecurringTopUp';
 import { TimerProvider } from '@/components/TimerContext';
 import { useIsMobile } from '@/lib/useIsMobile';
 
@@ -40,6 +41,7 @@ export default function Home() {
 
   return (
     <RefreshProvider>
+      <RecurringTopUp />
       <TimerProvider>
         <Head>
           <title>Planner</title>
